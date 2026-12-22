@@ -1,0 +1,23 @@
+mongo
+show dbs
+use dbname
+show collections
+db.cats.find() //select * from cats
+db.cats.find({"name":"test"}) //select * from cats where name='test'
+db.cats.insertOne({"name":"mongotest"})
+db.cats.deleteOne({"name":"mongotest"})
+
+----------------------------------
+Use it for vector search and can be used only in mongodb atlas
+db.cats.aggregate([
+  {
+    $vectorSearch: {
+      index: "yourVectorIndexName",
+      path: "yourEmbeddingFieldName", // e.g., "plot_embedding"
+      queryVector: [/* your query embedding array */],
+      numCandidates: 100, // Number of candidates to consider
+      limit: 10, // Number of results to return
+      // filter: { category: "science-fiction" } // Optional filter
+    }
+  }
+])
